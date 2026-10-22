@@ -1,0 +1,124 @@
+---
+name: unreal
+description: "Production Unreal C++ multiplayer gameplay engineering covering authoritative `UActorComponent` state, `DOREPLIFETIME_CONDITION` replication, validated Server RPCs, and deterministic `OnRep` notifications."
+license: MIT
+metadata:
+  category: "AAA Game Gameplay Architecture"
+  version: "1.7.0"
+---
+
+# Unreal
+
+Production Unreal C++ multiplayer gameplay engineering covering authoritative `UActorComponent` state, `DOREPLIFETIME_CONDITION` replication, validated Server RPCs, and deterministic `OnRep` notifications.
+
+## When to Use
+
+Apply this skill when working on tasks involving:
+
+- Building multiplayer-safe Unreal C++ `UActorComponent` systems with server authority and `ReplicatedUsing` hooks
+- Registering replicated properties via `GetLifetimeReplicatedProps` and bandwidth-saving `COND_*` filters
+- Hardening `UFUNCTION(Server, Reliable, WithValidation)` RPCs against malicious or out-of-range client calls
+- Eliminating `nullptr` dereferences, GC dangling raw pointers, and client-server desyncs in Unreal gameplay classes
+
+## Architecture & Implementation Rules
+
+### 1. Server-Authoritative State & Validated RPC Contracts
+- Mutate authoritative gameplay state (health, ammo, inventory, cooldowns) strictly behind `GetOwner()->HasAuthority()` on the server; clients only request intent through validated Server RPCs.
+- Implement `_Validate` bounds checks on every `WithValidation` Server RPC to reject `NaN`, negative, or impossible payloads before mutating state or disconnecting cheating clients.
+- Use `ReplicatedUsing = OnRep_*` callbacks for persistent state rather than `NetMulticast` RPCs so late-joining and relevancy-returning clients automatically converge on the true state.
+
+### 2. UObject GC Ownership & Zero-Tick Event-Driven Components
+- Hold `UObject` references in `UPROPERTY()` `TObjectPtr<T>` fields or non-owning `TWeakObjectPtr<T>` handles so Unreal's garbage collector never leaves dangling raw pointers.
+- Set `PrimaryComponentTick.bCanEverTick = false` on event-driven components so idle actors do not burn game-thread tick registration overhead.
+- Validate `check()` / `ensureMsgf()` invariants and guard `GetOwner()` before dereferencing pointers during component initialization and teardown.
+
+### 3. Reference Pattern (`Source/CombatCore/Private/TacticalHealthComponent.cpp`)
+
+```cpp
+#include "TacticalHealthComponent.h"
+#include "GameFramework/Actor.h"
+#include "Net/UnrealNetwork.h"
+
+UTacticalHealthComponent::UTacticalHealthComponent()
+{
+    PrimaryComponentTick.bCanEverTick = false;
+    SetIsReplicatedByDefault(true);
+    MaxHealth = 100.0f;
+    CurrentHealth = MaxHealth;
+}
+
+void UTacticalHealthComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+    DOREPLIFETIME(UTacticalHealthComponent, CurrentHealth);
+    DOREPLIFETIME_CONDITION(UTacticalHealthComponent, MaxHealth, COND_InitialOnly);
+}
+
+bool UTacticalHealthComponent::ServerApplyDamage_Validate(float RawDamage)
+{
+    return FMath::IsFinite(RawDamage) && RawDamage >= 0.0f && RawDamage <= 10000.0f;
+}
+
+void UTacticalHealthComponent::ServerApplyDamage_Implementation(float RawDamage)
+{
+    AActor* OwnerActor = GetOwner();
+    if (!IsValid(OwnerActor) || !OwnerActor->HasAuthority() || CurrentHealth <= 0.0f)
+    {
+        return;
+    }
+
+    const float PreviousHealth = CurrentHealth;
+    CurrentHealth = FMath::Clamp(CurrentHealth - RawDamage, 0.0f, MaxHealth);
+    if (!FMath::IsNearlyEqual(PreviousHealth, CurrentHealth))
+    {
+        HandleHealthChanged(PreviousHealth);
+        if (CurrentHealth <= 0.0f)
+        {
+            OwnerActor->ForceNetUpdate();
+        }
+    }
+}
+
+void UTacticalHealthComponent::OnRep_CurrentHealth(float PreviousHealth)
+{
+    HandleHealthChanged(PreviousHealth);
+}
+
+void UTacticalHealthComponent::HandleHealthChanged(float PreviousHealth)
+{
+    OnHealthChanged.Broadcast(this, CurrentHealth, MaxHealth, PreviousHealth);
+    if (CurrentHealth <= 0.0f && PreviousHealth > 0.0f)
+    {
+        OnDepleted.Broadcast(this);
+    }
+}
+```
+
+## Unreal Workspace & Architecture Baseline Check (Baseline CLI)
+
+When implementing, refactoring, or auditing Unreal modules, use the bundled read-only workspace inspector to inspect `Config/DefaultEngine.ini`, `CombatCore.uproject`, `Source/CombatCore/CombatCore.Build.cs`, target `*.cpp, *.h` files, and Unreal architectural gates (`tickDisabledAndLifetimeReplicatedProps`, `serverRpcFiniteBoundsValidate`, `hasAuthorityCheckAndOnRepBroadcast`, `noEnabledComponentTickOrUnvalidatedServerRpcHygiene`) before modifying files:
+
+```console
+node .agents/skills/unreal/scripts/check-unreal.mjs --json
+```
+
+*(If loaded from `.cursor/skills/unreal` or `.claude/skills/unreal`, run the corresponding `scripts/check-unreal.mjs` path from the workspace root.)*
+
+| Flag | Description |
+| :--- | :--- |
+| `--json` | Emit structured JSON workspace diagnostics (`unrealGameplayConfigReady`, `targetFilesFound`, `tickDisabledAndLifetimeReplicatedProps`, `serverRpcFiniteBoundsValidate`, `hasAuthorityCheckAndOnRepBroadcast`, `noEnabledComponentTickOrUnvalidatedServerRpcHygiene`, `strictPassed`, `recommendations`) |
+| `--strict` | Exit with code 1 if `unrealGameplayConfigReady`, `targetFilesFound`, `tickDisabledAndLifetimeReplicatedProps`, `serverRpcFiniteBoundsValidate`, `hasAuthorityCheckAndOnRepBroadcast`, or `noEnabledComponentTickOrUnvalidatedServerRpcHygiene` fail (supported alone or combined with `--json` / `--schema`) |
+| `--schema` | Print resolved Unreal manifest inventory, matched files per gate, and anti-pattern diagnostics |
+| `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
+
+## Implementation Workflow
+
+1. Inspect `.Build.cs` module dependencies, `NetMode` authority assumptions, and replication property descriptors before editing Unreal C++ gameplay classes. Run `node .agents/skills/unreal/scripts/check-unreal.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+2. Implement composable changes following `references/architecture-rules.md`.
+3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
+4. Verify workspace baseline invariants with `node .agents/skills/unreal/scripts/check-unreal.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+
+## Additional References
+
+- [Architecture Rules](./references/architecture-rules.md)
+- [Verification Checklist](./references/verification-checklist.md)
