@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Restrictionneuncover/unreal-cpp-gameplay-kit (edition dc04ece15dd7)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "unreal-engine";
 const SKILL_TITLE = "Unreal Engine";

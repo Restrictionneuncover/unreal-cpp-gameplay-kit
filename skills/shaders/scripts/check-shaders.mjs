@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Restrictionneuncover/unreal-cpp-gameplay-kit (edition c5ed9c49c099)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "shaders";
 const SKILL_TITLE = "Shaders";
