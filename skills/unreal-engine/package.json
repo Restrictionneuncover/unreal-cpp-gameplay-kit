@@ -1,12 +1,10 @@
 {
-  "name": "unreal-engine-skill-tools",
-  "version": "1.7.0",
+  "name": "@restrictionneuncover/unreal-engine-check",
+  "version": "2.4.0",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "scripts": {
-    "check": "node scripts/check-unreal-engine.mjs --json",
-    "check:strict": "node scripts/check-unreal-engine.mjs --strict",
-    "check:schema": "node scripts/check-unreal-engine.mjs --schema"
+  "dependencies": {
+    "@tsconfig/strictest": "^2.0.5"
   }
 }
