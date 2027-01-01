@@ -11,6 +11,16 @@ metadata:
 
 Production Unreal Engine 5.5 architecture covering `UWorldSubsystem` lifecycle orchestration, hitch-free `FStreamableManager` async asset loading, `TSoftObjectPtr` memory budgets, and Lumen/Nanite profiling.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-unreal-engine.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --json || node "$HOME/.agents/skills/unreal-engine/scripts/check-unreal-engine.mjs" --json || node "%USERPROFILE%/.agents/skills/unreal-engine/scripts/check-unreal-engine.mjs" --json || node .claude/skills/unreal-engine/scripts/check-unreal-engine.mjs --json || node .cursor/skills/unreal-engine/scripts/check-unreal-engine.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/unreal-engine/scripts/check-unreal-engine.mjs`, `.claude/skills/unreal-engine/scripts/check-unreal-engine.mjs`, `.cursor/skills/unreal-engine/scripts/check-unreal-engine.mjs` and global `-g` installs at `~/.agents/skills/unreal-engine/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Eliminating frame hitches caused by synchronous `LoadSynchronous()` calls using `FStreamableManager` and `TSoftObjectPtr`
 - Managing `FStreamableHandle` lifetimes cleanly across World Partition level streaming and `Deinitialize()` teardown
 - Auditing UE 5.5 asset reference graphs, hard-reference memory bloat, and Unreal Insights CPU/GPU frame budgets
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-unreal-engine.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --json || node .claude/skills/unreal-engine/scripts/check-unreal-engine.mjs --json || node .cursor/skills/unreal-engine/scripts/check-unreal-engine.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/unreal-engine/scripts/check-unreal-engine.mjs`, `.claude/skills/unreal-engine/scripts/check-unreal-engine.mjs`, or `.cursor/skills/unreal-engine/scripts/check-unreal-engine.mjs`.)*
 
 ## Architecture & Implementation Rules
 

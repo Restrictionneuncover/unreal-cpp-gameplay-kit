@@ -11,6 +11,16 @@ metadata:
 
 Production Unreal C++ multiplayer gameplay engineering covering authoritative `UActorComponent` state, `DOREPLIFETIME_CONDITION` replication, validated Server RPCs, and deterministic `OnRep` notifications.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-unreal.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/unreal/scripts/check-unreal.mjs --json || node "$HOME/.agents/skills/unreal/scripts/check-unreal.mjs" --json || node "%USERPROFILE%/.agents/skills/unreal/scripts/check-unreal.mjs" --json || node .claude/skills/unreal/scripts/check-unreal.mjs --json || node .cursor/skills/unreal/scripts/check-unreal.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/unreal/scripts/check-unreal.mjs`, `.claude/skills/unreal/scripts/check-unreal.mjs`, `.cursor/skills/unreal/scripts/check-unreal.mjs` and global `-g` installs at `~/.agents/skills/unreal/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Registering replicated properties via `GetLifetimeReplicatedProps` and bandwidth-saving `COND_*` filters
 - Hardening `UFUNCTION(Server, Reliable, WithValidation)` RPCs against malicious or out-of-range client calls
 - Eliminating `nullptr` dereferences, GC dangling raw pointers, and client-server desyncs in Unreal gameplay classes
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-unreal.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/unreal/scripts/check-unreal.mjs --json || node .claude/skills/unreal/scripts/check-unreal.mjs --json || node .cursor/skills/unreal/scripts/check-unreal.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/unreal/scripts/check-unreal.mjs`, `.claude/skills/unreal/scripts/check-unreal.mjs`, or `.cursor/skills/unreal/scripts/check-unreal.mjs`.)*
 
 ## Architecture & Implementation Rules
 
