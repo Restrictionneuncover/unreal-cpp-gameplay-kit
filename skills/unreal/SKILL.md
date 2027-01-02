@@ -1,6 +1,6 @@
 ---
 name: unreal
-description: "Production Unreal C++ multiplayer gameplay engineering covering authoritative `UActorComponent` state, `DOREPLIFETIME_CONDITION` replication, validated Server RPCs, and deterministic `OnRep` notifications (run `node .agents/skills/unreal/scripts/check-unreal.mjs --json` first to inspect workspace baseline)"
+description: "Production Unreal C++ multiplayer gameplay engineering covering authoritative `UActorComponent` state, `DOREPLIFETIME_CONDITION` replication, validated Server RPCs, and deterministic `OnRep` notifications."
 license: MIT
 metadata:
   category: "AAA Game Gameplay Architecture"
@@ -11,15 +11,19 @@ metadata:
 
 Production Unreal C++ multiplayer gameplay engineering covering authoritative `UActorComponent` state, `DOREPLIFETIME_CONDITION` replication, validated Server RPCs, and deterministic `OnRep` notifications.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-unreal.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Restrictionneuncover/unreal-cpp-gameplay-kit@unreal -y && node .agents/skills/unreal/scripts/check-unreal.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/unreal/scripts/check-unreal.mjs`, `.cursor/skills/unreal/scripts/check-unreal.mjs`, or `.claude/skills/unreal/scripts/check-unreal.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/unreal/scripts/check-unreal.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/unreal/scripts/check-unreal.mjs --json` or `node .cursor/skills/unreal/scripts/check-unreal.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-unreal.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
