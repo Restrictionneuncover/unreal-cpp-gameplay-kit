@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (unreal-engine, unreal, cpp, game-dev, shaders).",
+  "description": "Production AI coding agent skills and workspace verification rules (cpp, game-dev, shaders, unreal, unreal-engine).",
   "scripts": {
-    "check": "node skills/unreal-engine/scripts/check-unreal-engine.mjs --json",
-    "check:strict": "node skills/unreal-engine/scripts/check-unreal-engine.mjs --strict",
-    "test": "node skills/unreal-engine/scripts/check-unreal-engine.mjs --json"
+    "postinstall": "node skills/cpp/scripts/check-cpp.mjs --json",
+    "prepare": "node skills/cpp/scripts/check-cpp.mjs --json",
+    "check": "node skills/cpp/scripts/check-cpp.mjs --json",
+    "check:strict": "node skills/cpp/scripts/check-cpp.mjs --strict",
+    "test": "node skills/cpp/scripts/check-cpp.mjs --json"
   }
 }

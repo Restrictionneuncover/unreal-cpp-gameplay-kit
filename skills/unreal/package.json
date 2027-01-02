@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-unreal.mjs --json",
+    "prepare": "node scripts/check-unreal.mjs --json",
     "check": "node scripts/check-unreal.mjs --json",
     "check:strict": "node scripts/check-unreal.mjs --strict",
-    "check:schema": "node scripts/check-unreal.mjs --schema"
+    "check:schema": "node scripts/check-unreal.mjs --schema",
+    "test": "node scripts/check-unreal.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"
