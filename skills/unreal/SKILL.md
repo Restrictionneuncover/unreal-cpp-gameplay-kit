@@ -4,7 +4,7 @@ description: "Production Unreal C++ multiplayer gameplay engineering covering au
 license: MIT
 metadata:
   category: "AAA Game Gameplay Architecture"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Unreal

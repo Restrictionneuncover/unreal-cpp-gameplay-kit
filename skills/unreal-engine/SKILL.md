@@ -4,7 +4,7 @@ description: "Production Unreal Engine 5.5 architecture covering `UWorldSubsyste
 license: MIT
 metadata:
   category: "Engine Subsystems & Rendering"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Unreal Engine

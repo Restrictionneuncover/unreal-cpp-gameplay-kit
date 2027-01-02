@@ -1,13 +1,13 @@
 {
   "name": "@restrictionneuncover/unreal-cpp-gameplay-kit",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "private": true,
   "type": "module",
+  "license": "MIT",
   "description": "Production AI coding agent skills and workspace verification rules (unreal-engine, unreal, cpp, game-dev, shaders).",
   "scripts": {
-    "postinstall": "node skills/unreal-engine/scripts/check-unreal-engine.mjs --json",
-    "prepare": "node skills/unreal-engine/scripts/check-unreal-engine.mjs --json",
     "check": "node skills/unreal-engine/scripts/check-unreal-engine.mjs --json",
+    "check:strict": "node skills/unreal-engine/scripts/check-unreal-engine.mjs --strict",
     "test": "node skills/unreal-engine/scripts/check-unreal-engine.mjs --json"
   }
 }
