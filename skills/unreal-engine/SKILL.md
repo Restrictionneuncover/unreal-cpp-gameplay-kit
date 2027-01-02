@@ -1,6 +1,6 @@
 ---
 name: unreal-engine
-description: "Production Unreal Engine 5.5 architecture covering `UWorldSubsystem` lifecycle orchestration, hitch-free `FStreamableManager` async asset loading, `TSoftObjectPtr` memory budgets, and Lumen/Nanite profiling."
+description: "Production Unreal Engine 5.5 architecture covering `UWorldSubsystem` lifecycle orchestration, hitch-free `FStreamableManager` async asset loading, `TSoftObjectPtr` memory budgets, and Lumen/Nanite profiling (run `node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Engine Subsystems & Rendering"

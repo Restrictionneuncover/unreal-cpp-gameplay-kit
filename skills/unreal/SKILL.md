@@ -1,6 +1,6 @@
 ---
 name: unreal
-description: "Production Unreal C++ multiplayer gameplay engineering covering authoritative `UActorComponent` state, `DOREPLIFETIME_CONDITION` replication, validated Server RPCs, and deterministic `OnRep` notifications."
+description: "Production Unreal C++ multiplayer gameplay engineering covering authoritative `UActorComponent` state, `DOREPLIFETIME_CONDITION` replication, validated Server RPCs, and deterministic `OnRep` notifications (run `node .agents/skills/unreal/scripts/check-unreal.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "AAA Game Gameplay Architecture"

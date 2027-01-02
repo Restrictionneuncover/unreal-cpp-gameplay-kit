@@ -7,30 +7,30 @@
 
 Production-ready AI coding agent skills for **Unreal Cpp Gameplay Kit** (`unreal-engine`, `unreal`, `cpp`, `game-dev`, `shaders`), featuring deterministic workspace baseline diagnostics, architecture boundary rules, and pre-release verification checklists.
 
-## Quick Install
+## Quick Install & Baseline Verification
 
-Install any individual skill with the [`skills`](https://www.npmjs.com/package/skills) CLI:
+Install and verify workspace baseline in one command with the [`skills`](https://www.npmjs.com/package/skills) CLI:
 
 ```bash
-npx skills add Restrictionneuncover/unreal-cpp-gameplay-kit@unreal-engine
+npx -y skills add Restrictionneuncover/unreal-cpp-gameplay-kit@unreal-engine -y && node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --json
 ```
 
-Or install the complete repository pack:
+Or install the complete repository pack and run diagnostics:
 
 ```bash
-npx skills add Restrictionneuncover/unreal-cpp-gameplay-kit
-npx skills add Restrictionneuncover/unreal-cpp-gameplay-kit --skill unreal-engine --skill unreal
+npx -y skills add Restrictionneuncover/unreal-cpp-gameplay-kit -y && node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --json
+npx -y skills add Restrictionneuncover/unreal-cpp-gameplay-kit --skill unreal-engine --skill unreal -y && node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --json
 ```
 
 ## Included Skills (5)
 
 | # | Skill | Domain | Diagnostic Script | Install Command | Summary |
 | ---: | :--- | :--- | :--- | :--- | :--- |
-| 1 | **[`unreal-engine`](./skills/unreal-engine/SKILL.md)** | Engine Subsystems & Rendering | [`check-unreal-engine.mjs`](./skills/unreal-engine/scripts/check-unreal-engine.mjs) | `npx skills add Restrictionneuncover/unreal-cpp-gameplay-kit@unreal-engine` | Production Unreal Engine 5.5 architecture covering `UWorldSubsystem` lifecycle orchestration, hitch-free `FStreamab... |
-| 2 | **[`unreal`](./skills/unreal/SKILL.md)** | AAA Game Gameplay Architecture | [`check-unreal.mjs`](./skills/unreal/scripts/check-unreal.mjs) | `npx skills add Restrictionneuncover/unreal-cpp-gameplay-kit@unreal` | Production Unreal C++ multiplayer gameplay engineering covering authoritative `UActorComponent` state, `DOREPLIFETI... |
-| 3 | **[`cpp`](./skills/cpp/SKILL.md)** | High-Performance Systems Languages | [`check-cpp.mjs`](./skills/cpp/scripts/check-cpp.mjs) | `npx skills add Restrictionneuncover/unreal-cpp-gameplay-kit@cpp` | Production modern C++20 backend systems engineering covering RAII resource lifetime safety, `std::span` non-owning ... |
-| 4 | **[`game-dev`](./skills/game-dev/SKILL.md)** | Game Engines & Dev | [`check-game-dev.mjs`](./skills/game-dev/scripts/check-game-dev.mjs) | `npx skills add Restrictionneuncover/unreal-cpp-gameplay-kit@game-dev` | Production real-time game engineering patterns covering fixed-timestep physics accumulators, spiral-of-death clampi... |
-| 5 | **[`shaders`](./skills/shaders/SKILL.md)** | Web 3d And Shaders | [`check-shaders.mjs`](./skills/shaders/scripts/check-shaders.mjs) | `npx skills add Restrictionneuncover/unreal-cpp-gameplay-kit@shaders` | Production GPU fragment shader authoring in GLSL/HLSL covering energy-conserving Cook-Torrance GGX BRDFs, `dFdx`/`d... |
+| 1 | **[`unreal-engine`](./skills/unreal-engine/SKILL.md)** | Engine Subsystems & Rendering | [`check-unreal-engine.mjs`](./skills/unreal-engine/scripts/check-unreal-engine.mjs) | `npx -y skills add Restrictionneuncover/unreal-cpp-gameplay-kit@unreal-engine -y && node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --json` | Production Unreal Engine 5.5 architecture covering `UWorldSubsystem` lifecycle orchestration, hitch-free `FStreamab... |
+| 2 | **[`unreal`](./skills/unreal/SKILL.md)** | AAA Game Gameplay Architecture | [`check-unreal.mjs`](./skills/unreal/scripts/check-unreal.mjs) | `npx -y skills add Restrictionneuncover/unreal-cpp-gameplay-kit@unreal -y && node .agents/skills/unreal/scripts/check-unreal.mjs --json` | Production Unreal C++ multiplayer gameplay engineering covering authoritative `UActorComponent` state, `DOREPLIFETI... |
+| 3 | **[`cpp`](./skills/cpp/SKILL.md)** | High-Performance Systems Languages | [`check-cpp.mjs`](./skills/cpp/scripts/check-cpp.mjs) | `npx -y skills add Restrictionneuncover/unreal-cpp-gameplay-kit@cpp -y && node .agents/skills/cpp/scripts/check-cpp.mjs --json` | Production modern C++20 backend systems engineering covering RAII resource lifetime safety, `std::span` non-owning ... |
+| 4 | **[`game-dev`](./skills/game-dev/SKILL.md)** | Game Engines & Dev | [`check-game-dev.mjs`](./skills/game-dev/scripts/check-game-dev.mjs) | `npx -y skills add Restrictionneuncover/unreal-cpp-gameplay-kit@game-dev -y && node .agents/skills/game-dev/scripts/check-game-dev.mjs --json` | Production real-time game engineering patterns covering fixed-timestep physics accumulators, spiral-of-death clampi... |
+| 5 | **[`shaders`](./skills/shaders/SKILL.md)** | Web 3d And Shaders | [`check-shaders.mjs`](./skills/shaders/scripts/check-shaders.mjs) | `npx -y skills add Restrictionneuncover/unreal-cpp-gameplay-kit@shaders -y && node .agents/skills/shaders/scripts/check-shaders.mjs --json` | Production GPU fragment shader authoring in GLSL/HLSL covering energy-conserving Cook-Torrance GGX BRDFs, `dFdx`/`d... |
 
 ## Workspace Diagnostics
 
