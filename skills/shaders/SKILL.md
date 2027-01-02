@@ -1,6 +1,6 @@
 ---
 name: shaders
-description: "Production GPU fragment shader authoring in GLSL/HLSL covering energy-conserving Cook-Torrance GGX BRDFs, `dFdx`/`dFdy` geometric specular anti-aliasing, NaN-safe denominators, and low-divergence math."
+description: "Production GPU fragment shader authoring in GLSL/HLSL covering energy-conserving Cook-Torrance GGX BRDFs, `dFdx`/`dFdy` geometric specular anti-aliasing, NaN-safe denominators, and low-divergence math. Includes bundled read-only workspace baseline inspector (`node .agents/skills/shaders/scripts/check-shaders.mjs --json`)."
 license: MIT
 metadata:
   category: "Web 3d And Shaders"
@@ -11,7 +11,7 @@ metadata:
 
 Production GPU fragment shader authoring in GLSL/HLSL covering energy-conserving Cook-Torrance GGX BRDFs, `dFdx`/`dFdy` geometric specular anti-aliasing, NaN-safe denominators, and low-divergence math.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Restrictionneuncover/unreal-cpp-gameplay-kit@shaders -y && node .agents/skills/shaders/scripts/check-shaders.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/shaders/scripts/check-shaders.mjs`, `.cursor/skills/shaders/scripts/check-shaders.mjs`, or `.claude/skills/shaders/scripts/check-shaders.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/shaders/scripts/check-shaders.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/shaders/scripts/check-shaders.mjs --json` (or `node .cursor/skills/shaders/scripts/check-shaders.mjs --json` / `node .claude/skills/shaders/scripts/check-shaders.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/shaders/scripts/check-shaders.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

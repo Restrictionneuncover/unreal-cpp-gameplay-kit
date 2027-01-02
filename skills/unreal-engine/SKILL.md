@@ -1,6 +1,6 @@
 ---
 name: unreal-engine
-description: "Production Unreal Engine 5.5 architecture covering `UWorldSubsystem` lifecycle orchestration, hitch-free `FStreamableManager` async asset loading, `TSoftObjectPtr` memory budgets, and Lumen/Nanite profiling."
+description: "Production Unreal Engine 5.5 architecture covering `UWorldSubsystem` lifecycle orchestration, hitch-free `FStreamableManager` async asset loading, `TSoftObjectPtr` memory budgets, and Lumen/Nanite profiling. Includes bundled read-only workspace baseline inspector (`node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --json`)."
 license: MIT
 metadata:
   category: "Engine Subsystems & Rendering"
@@ -11,7 +11,7 @@ metadata:
 
 Production Unreal Engine 5.5 architecture covering `UWorldSubsystem` lifecycle orchestration, hitch-free `FStreamableManager` async asset loading, `TSoftObjectPtr` memory budgets, and Lumen/Nanite profiling.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Restrictionneuncover/unreal-cpp-gameplay-kit@unreal-engine -y && node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/unreal-engine/scripts/check-unreal-engine.mjs`, `.cursor/skills/unreal-engine/scripts/check-unreal-engine.mjs`, or `.claude/skills/unreal-engine/scripts/check-unreal-engine.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --json` (or `node .cursor/skills/unreal-engine/scripts/check-unreal-engine.mjs --json` / `node .claude/skills/unreal-engine/scripts/check-unreal-engine.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

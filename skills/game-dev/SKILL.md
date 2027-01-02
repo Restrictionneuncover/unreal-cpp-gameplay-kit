@@ -1,6 +1,6 @@
 ---
 name: game-dev
-description: "Production real-time game engineering patterns covering fixed-timestep physics accumulators, spiral-of-death clamping, decoupled render interpolation, and zero-allocation hot loops."
+description: "Production real-time game engineering patterns covering fixed-timestep physics accumulators, spiral-of-death clamping, decoupled render interpolation, and zero-allocation hot loops. Includes bundled read-only workspace baseline inspector (`node .agents/skills/game-dev/scripts/check-game-dev.mjs --json`)."
 license: MIT
 metadata:
   category: "Game Engines & Dev"
@@ -11,7 +11,7 @@ metadata:
 
 Production real-time game engineering patterns covering fixed-timestep physics accumulators, spiral-of-death clamping, decoupled render interpolation, and zero-allocation hot loops.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Restrictionneuncover/unreal-cpp-gameplay-kit@game-dev -y && node .agents/skills/game-dev/scripts/check-game-dev.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/game-dev/scripts/check-game-dev.mjs`, `.cursor/skills/game-dev/scripts/check-game-dev.mjs`, or `.claude/skills/game-dev/scripts/check-game-dev.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/game-dev/scripts/check-game-dev.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/game-dev/scripts/check-game-dev.mjs --json` (or `node .cursor/skills/game-dev/scripts/check-game-dev.mjs --json` / `node .claude/skills/game-dev/scripts/check-game-dev.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/game-dev/scripts/check-game-dev.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
