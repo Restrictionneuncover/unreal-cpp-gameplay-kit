@@ -110,27 +110,27 @@ void UTacticalHealthComponent::HandleHealthChanged(float PreviousHealth)
 
 ## Unreal Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Unreal modules, use the bundled read-only workspace inspector to inspect `Config/DefaultEngine.ini`, `CombatCore.uproject`, `Source/CombatCore/CombatCore.Build.cs`, target `*.cpp, *.h` files, and Unreal architectural gates (`tickDisabledAndLifetimeReplicatedProps`, `serverRpcFiniteBoundsValidate`, `hasAuthorityCheckAndOnRepBroadcast`, `noEnabledComponentTickOrUnvalidatedServerRpcHygiene`) before modifying files:
+When implementing, refactoring, or auditing Unreal modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `Config/DefaultEngine.ini`, `CombatCore.uproject`, `Source/CombatCore/CombatCore.Build.cs`, target `*.cpp, *.h` files, and Unreal architectural gates (`tickDisabledAndLifetimeReplicatedProps`, `serverRpcFiniteBoundsValidate`, `hasAuthorityCheckAndOnRepBroadcast`, `noEnabledComponentTickOrUnvalidatedServerRpcHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/unreal/scripts/check-unreal.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/unreal` or `.claude/skills/unreal`, run the corresponding `scripts/check-unreal.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/unreal`, `.claude/skills/unreal`, `.windsurf/skills/unreal`, or `skills/unreal`, replace `.agents/skills/unreal` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`unrealGameplayConfigReady`, `targetFilesFound`, `tickDisabledAndLifetimeReplicatedProps`, `serverRpcFiniteBoundsValidate`, `hasAuthorityCheckAndOnRepBroadcast`, `noEnabledComponentTickOrUnvalidatedServerRpcHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`unrealGameplayConfigReady`, `targetFilesFound`, `tickDisabledAndLifetimeReplicatedProps`, `serverRpcFiniteBoundsValidate`, `hasAuthorityCheckAndOnRepBroadcast`, `noEnabledComponentTickOrUnvalidatedServerRpcHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `unrealGameplayConfigReady`, `targetFilesFound`, `tickDisabledAndLifetimeReplicatedProps`, `serverRpcFiniteBoundsValidate`, `hasAuthorityCheckAndOnRepBroadcast`, or `noEnabledComponentTickOrUnvalidatedServerRpcHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Unreal manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `.Build.cs` module dependencies, `NetMode` authority assumptions, and replication property descriptors before editing Unreal C++ gameplay classes. Run `node .agents/skills/unreal/scripts/check-unreal.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/unreal/scripts/check-unreal.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `.Build.cs` module dependencies, `NetMode` authority assumptions, and replication property descriptors before editing Unreal C++ gameplay classes.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/unreal/scripts/check-unreal.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/unreal/scripts/check-unreal.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

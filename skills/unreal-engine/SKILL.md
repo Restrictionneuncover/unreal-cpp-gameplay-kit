@@ -116,27 +116,27 @@ void UAssetStreamingSubsystem::Deinitialize()
 
 ## Unreal Engine Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Unreal Engine modules, use the bundled read-only workspace inspector to inspect `Config/DefaultEngine.ini`, `WorldStreaming.uproject`, `Source/WorldStreaming/WorldStreaming.Build.cs`, target `*.cpp, *.h` files, and Unreal Engine architectural gates (`shouldCreateSubsystemGameWorldGuard`, `softObjectPtrAndAsyncStreamableHandle`, `deinitializeReleaseHandlesAndEmpty`, `noSynchronousLoadSynchronousOnGameThreadHygiene`) before modifying files:
+When implementing, refactoring, or auditing Unreal Engine modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `Config/DefaultEngine.ini`, `WorldStreaming.uproject`, `Source/WorldStreaming/WorldStreaming.Build.cs`, target `*.cpp, *.h` files, and Unreal Engine architectural gates (`shouldCreateSubsystemGameWorldGuard`, `softObjectPtrAndAsyncStreamableHandle`, `deinitializeReleaseHandlesAndEmpty`, `noSynchronousLoadSynchronousOnGameThreadHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/unreal-engine` or `.claude/skills/unreal-engine`, run the corresponding `scripts/check-unreal-engine.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/unreal-engine`, `.claude/skills/unreal-engine`, `.windsurf/skills/unreal-engine`, or `skills/unreal-engine`, replace `.agents/skills/unreal-engine` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`unrealEngine55SubsystemConfigReady`, `targetFilesFound`, `shouldCreateSubsystemGameWorldGuard`, `softObjectPtrAndAsyncStreamableHandle`, `deinitializeReleaseHandlesAndEmpty`, `noSynchronousLoadSynchronousOnGameThreadHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`unrealEngine55SubsystemConfigReady`, `targetFilesFound`, `shouldCreateSubsystemGameWorldGuard`, `softObjectPtrAndAsyncStreamableHandle`, `deinitializeReleaseHandlesAndEmpty`, `noSynchronousLoadSynchronousOnGameThreadHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `unrealEngine55SubsystemConfigReady`, `targetFilesFound`, `shouldCreateSubsystemGameWorldGuard`, `softObjectPtrAndAsyncStreamableHandle`, `deinitializeReleaseHandlesAndEmpty`, or `noSynchronousLoadSynchronousOnGameThreadHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Unreal Engine manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `.uproject` plugin targets, `UAssetManager` configuration, and subsystem lifetimes before introducing UE 5.5 streaming services. Run `node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `.uproject` plugin targets, `UAssetManager` configuration, and subsystem lifetimes before introducing UE 5.5 streaming services.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/unreal-engine/scripts/check-unreal-engine.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
